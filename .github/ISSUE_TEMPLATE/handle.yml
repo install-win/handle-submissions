@@ -1,0 +1,93 @@
+name: Handle application
+description: Request an install.win handle for a public PowerShell script.
+title: "[Handle application] @"
+labels: ["handle-application", "status:submitted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This application and its discussion will be public. Include only
+        information you intend to publish. Do not include secrets, personal
+        contact details, or confidential security reports.
+
+        Submitting creates an application, not a reservation or a published
+        endpoint. See the [handle standards](https://install.win/protocol/handle).
+  - type: input
+    id: handle
+    attributes:
+      label: Requested handle
+      description: Use 2–32 lowercase letters, digits, dots, underscores, or hyphens. Start with a letter or digit; omit @ and consecutive dots.
+      placeholder: my-setup
+    validations:
+      required: true
+  - type: input
+    id: tier
+    attributes:
+      label: Applicant type
+      description: Enter CURATOR for an individual or ORGANIZATION for a team. This is a request, not verified identity or an assessment.
+      placeholder: CURATOR
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: Describe the script's category in 1–80 characters.
+      placeholder: Dev Environment
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public GitHub repository
+      description: Enter owner/repository, up to 140 characters. The script permalink must belong to this repository.
+      placeholder: example/windows-setup
+    validations:
+      required: true
+  - type: input
+    id: script_url
+    attributes:
+      label: Script permalink
+      description: Link to the .ps1 file on github.com at a full 40-character commit ID, with no query or fragment (at most 2,048 characters). Press y in GitHub's file view to create a permalink.
+      placeholder: https://github.com/example/windows-setup/blob/0123456789abcdef0123456789abcdef01234567/setup.ps1
+    validations:
+      required: true
+  - type: textarea
+    id: intent
+    attributes:
+      label: Technical intent
+      description: In 12–140 characters, describe the Windows system state the script establishes.
+      placeholder: Installs the declared development tools and configures the PowerShell profile.
+    validations:
+      required: true
+  - type: textarea
+    id: effects
+    attributes:
+      label: Declared effects
+      description: List all applicable tokens, separated by commas. Choose at least one.
+      placeholder: PROVISION, NET_QUERY
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Effect tokens:
+        - HYGIENE: cleans temporary files, logs, or caches.
+        - PROVISION: installs software through package managers.
+        - HYDRATE: changes PATH, environment variables, or symlinks.
+        - ENV_SETUP: configures runtimes, toolchains, or shell defaults.
+        - NET_QUERY: makes outbound requests for metadata or remote assets.
+        - FS_SENSITIVE: accesses sensitive user-profile paths.
+        - TWEAK: changes Registry keys or system settings.
+        - KERNEL_MOD: changes services, drivers, or kernel-level settings.
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Applicant declarations
+      options:
+        - label: I understand this application and its discussion are public, and I have not included secrets or confidential information.
+          required: true
+        - label: I maintain this script or am authorized to apply on its maintainer's behalf, and the declared effects describe the linked revision accurately.
+          required: true
+        - label: I accept responsibility for the script's behavior and understand that submitting does not reserve, approve, or publish a handle.
+          required: true
