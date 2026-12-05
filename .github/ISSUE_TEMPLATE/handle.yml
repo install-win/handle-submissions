@@ -24,7 +24,7 @@ body:
     id: tier
     attributes:
       label: Applicant type
-      description: Enter CURATOR for an individual or ORGANIZATION for a team. This is a request, not verified identity or an assessment.
+      description: Enter CURATOR for an individual or ORGANIZATION for a team. Individual curation is free; organizational terms are TBD and set by direct agreement. This is a request, not verified identity, an assessment, or an SLA.
       placeholder: CURATOR
     validations:
       required: true
