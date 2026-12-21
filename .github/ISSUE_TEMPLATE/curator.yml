@@ -1,0 +1,82 @@
+name: Curator namespace application
+description: Request a curator namespace (@root) that indexes payloads under it. No script, source, or effects are required.
+title: "[Curator application] @"
+labels: ["curator-application", "status:submitted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This application and its discussion will be public. Include only
+        information you intend to publish. Do not include secrets, private
+        identity documents, personal contact details, or confidential security
+        reports.
+
+        A curator namespace is a bare root (`@root`) that indexes payloads and
+        serves no script. A curator application does not use the 14-day payload
+        reservation flow: acceptance becomes effective when the reviewed
+        curator record is merged into the public registry. A namespace is
+        revocable stewardship, not a permanent property right. See the
+        [handle standards](https://install.win/protocol/handle).
+
+        Use 4–20 letters, digits, underscores, or hyphens with no dot. Each part starts and ends with a letter or digit; handles are case-insensitive and stored in lowercase, and 2–3 character roots are not available.
+  - type: input
+    id: handle
+    attributes:
+      label: Requested namespace root
+      description: A dot-less bare root. Reserved or registered names cannot be claimed through this form. 2–3 character roots are not available.
+      placeholder: myname
+    validations:
+      required: true
+  - type: input
+    id: tier
+    attributes:
+      label: Applicant type
+      description: Enter CURATOR for an individual or ORGANIZATION for a team. This is the applicant type, not the namespace role; it is a request, not verified identity, an assessment, or an SLA.
+      placeholder: CURATOR
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: Describe the namespace's category in 1–80 characters.
+      placeholder: Developer Tooling
+    validations:
+      required: true
+  - type: textarea
+    id: intent
+    attributes:
+      label: Namespace scope and intent
+    description: In 12–140 characters, describe the namespace's technical scope. No specific first payload is required.
+      placeholder: Curator namespace for Windows developer tooling and environment setup payloads.
+    validations:
+      required: true
+  - type: input
+    id: ownership_url
+    attributes:
+      label: Public ownership link
+      description: One HTTPS URL (no credentials) that shows your public ownership or control of this namespace. It stays in this public issue; it is not stored in the registry.
+      placeholder: https://github.com/your-organization
+    validations:
+      required: true
+  - type: input
+    id: stewards
+    attributes:
+      label: Public steward accounts
+      description: One or more public GitHub account names, comma-separated. Stewards authorize payloads under your root by public comment; a namespace without verified stewards cannot accept new payload applications.
+      placeholder: your-account, second-account
+    validations:
+      required: true
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Applicant declarations
+      options:
+        - label: I understand this application and its discussion are public, and I have not included secrets, private identity documents, or confidential information.
+          required: true
+        - label: I control or am authorized to designate the listed steward accounts, and the ownership link is public and accurate.
+          required: true
+        - label: I understand a curator namespace is revocable stewardship, not a property right, and that acceptance merges a reviewed curator record into the registry without a reservation.
+          required: true
+        - label: I understand stewards authorize payloads under this root by public comment and that silence is never treated as consent.
+          required: true
