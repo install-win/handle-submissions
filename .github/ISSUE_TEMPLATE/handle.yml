@@ -1,5 +1,5 @@
 name: Handle application
-description: Request an install.win handle for a public PowerShell script.
+description: Request a payload handle under a curator namespace for a public PowerShell script.
 title: "[Handle application] @"
 labels: ["handle-application", "status:submitted"]
 body:
@@ -11,13 +11,18 @@ body:
         contact details, or confidential security reports.
 
         Submitting creates an application, not a reservation or a published
-        endpoint. See the [handle standards](https://install.win/protocol/handle).
+        endpoint. An accepted application reserves the handle for 14 days; publication is still required. A reservation is not a property right, may be revoked for policy violations, and expires automatically. Each applicant may hold one active reservation. See the
+        [handle standards](https://install.win/protocol/handle).
+
+        This form is for payload handles only (`root.sub`). To apply for a bare
+        curator namespace (`@root`), use the **Curator namespace application**
+        form instead.
   - type: input
     id: handle
     attributes:
-      label: Requested handle
-      description: Use 2–32 lowercase letters, digits, dots, underscores, or hyphens. Start with a letter or digit; omit @ and consecutive dots.
-      placeholder: my-setup
+      label: Requested payload handle
+      description: Use a payload handle in the form root.sub. Use 4–32 letters, digits, underscores, or hyphens with at most one dot, where the root is 4–20 characters (a dot-less handle is its own root) and the part after the dot is 1–16 characters; each part starts and ends with a letter or digit; handles are case-insensitive and stored in lowercase. The root must be a registered curator namespace with verified stewards. A bare root serves no payload; apply for it with the curator namespace application form.
+      placeholder: myname.dev
     validations:
       required: true
   - type: input
@@ -80,6 +85,10 @@ body:
         - FS_SENSITIVE: accesses sensitive user-profile paths.
         - TWEAK: changes Registry keys or system settings.
         - KERNEL_MOD: changes services, drivers, or kernel-level settings.
+
+        Authorization: a payload application cannot be accepted until a
+        registered curator steward publicly comments on this issue, naming the
+        complete `root.sub` and explicitly agreeing. Silence is not consent.
   - type: checkboxes
     id: declarations
     attributes:
